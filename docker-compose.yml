@@ -1,0 +1,46 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: collab-doc-store-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - collab-network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: collab-doc-store-api
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DATABASE_NAME: ${DATABASE_NAME:-wiki}
+      PORT: ${PORT:-3000}
+      NODE_ENV: ${NODE_ENV:-development}
+      SEEDING_ENABLED: ${SEEDING_ENABLED:-true}
+      DOCS_COUNT: ${DOCS_COUNT:-10000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - collab-network
+
+volumes:
+  mongo_data:
+
+networks:
+  collab-network:
+    driver: bridge
+
