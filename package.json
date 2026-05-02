@@ -1,0 +1,20 @@
+{
+  "name": "collab-doc-store-mongodb",
+  "version": "1.0.0",
+  "description": "Production-ready collaborative wiki backend using MongoDB",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "migrate": "node scripts/migrate_author_schema.js",
+    "dev": "nodemon src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongodb": "^6.0.0",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
